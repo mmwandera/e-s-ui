@@ -1,103 +1,128 @@
-import Image from "next/image";
+import { AcademicCapIcon, BanknotesIcon, ClassroomIcon, UsersIcon } from "@/components/icons";
+
+type StatCard = {
+  title: string;
+  value: string | number;
+  delta?: string;
+  icon: JSX.Element;
+};
+
+const STATS: StatCard[] = [
+  { title: "Classrooms", value: 24, delta: "+2 this term", icon: <AcademicCapIcon /> },
+  { title: "Admitted Students", value: 1280, delta: "+35 this week", icon: <UsersIcon /> },
+  { title: "Disciplined Cases", value: 12, delta: "-4 vs last term", icon: <ClassroomIcon /> },
+  { title: "Outstanding Fees", value: "$8,450", delta: "-5% MoM", icon: <BanknotesIcon /> },
+];
+
+const RECENT_ADMISSIONS = Array.from({ length: 6 }).map((_, i) => ({
+  id: i + 1,
+  name: `Student ${i + 1}`,
+  classroom: ["1A", "2B", "3C", "4D"][i % 4],
+  date: `2025-09-${10 + i}`,
+}));
+
+const CLASSROOMS = Array.from({ length: 5 }).map((_, i) => ({
+  id: i + 1,
+  name: `Classroom ${i + 1}`,
+  capacity: 30 + i * 2,
+  occupancy: 22 + i,
+}));
+
+const DISCIPLINE = Array.from({ length: 4 }).map((_, i) => ({
+  id: i + 1,
+  student: `Student ${i + 7}`,
+  issue: ["Late", "Dress Code", "Disruptive", "Cheating"][i],
+  status: ["Resolved", "Pending", "Resolved", "Pending"][i],
+}));
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="space-y-8">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {STATS.map((s) => (
+          <div key={s.title} className="rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 p-4 backdrop-blur">
+            <div className="flex items-center justify-between">
+              <div className="text-sm text-gray-600 dark:text-gray-300">{s.title}</div>
+              <div className="text-gray-700 dark:text-gray-200">{s.icon}</div>
+            </div>
+            <div className="mt-2 text-2xl font-semibold">{s.value}</div>
+            {s.delta && <div className="mt-1 text-xs text-gray-500">{s.delta}</div>}
+          </div>
+        ))}
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur">
+          <header className="px-4 py-3 border-b border-black/10 dark:border-white/10 font-semibold">Recent Admissions</header>
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-sm">
+              <thead className="text-left text-gray-600">
+                <tr>
+                  <th className="px-4 py-2">Student</th>
+                  <th className="px-4 py-2">Classroom</th>
+                  <th className="px-4 py-2">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RECENT_ADMISSIONS.map((row) => (
+                  <tr key={row.id} className="border-t border-black/5">
+                    <td className="px-4 py-2">{row.name}</td>
+                    <td className="px-4 py-2">{row.classroom}</td>
+                    <td className="px-4 py-2">{row.date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur">
+          <header className="px-4 py-3 border-b border-black/10 dark:border-white/10 font-semibold">Classrooms</header>
+          <ul className="divide-y divide-black/5">
+            {CLASSROOMS.map((c) => (
+              <li key={c.id} className="px-4 py-3 flex items-center justify-between">
+                <div>
+                  <div className="font-medium">{c.name}</div>
+                  <div className="text-xs text-gray-500">Capacity {c.capacity}</div>
+                </div>
+                <div className="text-sm">{c.occupancy}/{c.capacity}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 backdrop-blur">
+        <header className="px-4 py-3 border-b border-black/10 dark:border-white/10 font-semibold">Discipline Cases</header>
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-sm">
+            <thead className="text-left text-gray-600">
+              <tr>
+                <th className="px-4 py-2">Student</th>
+                <th className="px-4 py-2">Issue</th>
+                <th className="px-4 py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DISCIPLINE.map((row) => (
+                <tr key={row.id} className="border-t border-black/5">
+                  <td className="px-4 py-2">{row.student}</td>
+                  <td className="px-4 py-2">{row.issue}</td>
+                  <td className="px-4 py-2">
+                    <span className={
+                      row.status === "Resolved"
+                        ? "inline-flex items-center rounded-full bg-green-100 text-green-700 px-2 py-0.5 text-xs"
+                        : "inline-flex items-center rounded-full bg-yellow-100 text-yellow-700 px-2 py-0.5 text-xs"
+                    }>
+                      {row.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
